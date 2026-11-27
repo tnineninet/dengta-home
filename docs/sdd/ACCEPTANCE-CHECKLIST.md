@@ -111,3 +111,9 @@
 - [x] `Nursery.jsx` + `cozy-theme.css` + `App.jsx` 上线五阶段语言发育进度条、内心小想法、「偷学小本本」（`18px` 自动偷听开关、高频词云、偷听列表、可展开最近开口记录）与 Day/Night Glass 双主题适配
 - [x] 后端全部育儿房与契约测试（含 `nursery-eavesdrop-and-growth.test.js`、`nursery-engine.test.js`、`nursery.test.js`、`user-agents-md.test.js`）及前端 `nursery-lifecycle.test.js` (53/53) / `nursery.test.js` / ESLint / `build:web` / CSP / 包体预算全绿并签发 `DengTa-2.13.71.apk`（`versionCode 329`）
 - [x] 无损合并拉平 `dengta-home` 远端历史（解决 `non-fast-forward`），并升级 `complete-github-release-v2.13.71.ps1` 支持验证通过后立即记住凭据与免重输一键同步
+
+## R. 「大象 + 金鱼」全功能可用性审查与全栈稳定性加固（`SPEC-EGM-FULL-AUDIT-HARDENING` · `v2.13.72`）
+- [x] 完成大象自动化全栈体检（87/87 API 对齐、23/23 视图对齐、15/15 Android 插件注册核验）与四路金鱼模块深查，输出结构化审查报告 `elephant-goldfish-full-audit-v2.13.72.md`
+- [x] 后端落地全部 P0/P1 修复：`server.js`（聊歌兜底变量、multipart 放行 4MB、`/web` 权限头、xinchao 200、nursery fallback 与 creator wake 调度）、`chat-attachments.js`、`companion-interaction.js`、`music-cookie.js`、`netease-qr-login.js`、`nursery.js`、`nursery-cognition.js`、`companion-creative.js`、`companion-creative-tool.js`、`creative-prompt-engineer.js`、`creator-bridge.js`、`chronos-wake-engine.js`、`auth-context.js`、`ai-provider-center.js`、`legacy-tool-markup.js`、`companion-stickers.js` 及本地桥接 CORS
+- [x] 前端落地全部 P0/P1 修复：`App.jsx`、`LivePerceptionBar.jsx`、`built-in-now-playing.js`、`MusicChatCard.jsx`、`MusicStudio.jsx`、`api.js`、`Nursery.jsx`、`CompanionStatus.jsx`、`dynamic-island.css`、`ChatTextImpact.jsx`、`CompanionCreativeStudio.jsx`、`XHub.jsx`、`McpDeviceCenter.jsx`、`QQCloudConnect.jsx`、`ChronosWakeCenter.jsx`、`chronos-client.js`、`AiProviderCenter.jsx`、`LocalAgentStudio.jsx`、`CottonDesktopPet.jsx`
+- [x] 后端 18 套回归与新增单测（86/86）、前端单测（21/21）、ESLint（0 错误）、Vite `build:web`、`verify:csp`、`verify:public-auth-build`、`test:initial-bundle-budget` 与 `verify-sdd-compliance.mjs` 全绿，并签发 `DengTa-2.13.72.apk`（`versionCode 330`）

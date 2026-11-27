@@ -1,7 +1,7 @@
 # DengTa（灯塔）SDD 规范驱动开发主文档（Single Source of Truth）
 
-> **文档版本**：`v2.13.71-sdd.11`  
-> **对应应用版本**：`v2.13.71`（Android `versionCode 329`）  
+> **文档版本**：`v2.13.72-sdd.12`  
+> **对应应用版本**：`v2.13.72`（Android `versionCode 330`）  
 > **最后更新**：`2026-11-27`  
 > **方法论来源**：SDD（Specification-Driven Development · 规范驱动开发），完整吸收 PMGao《AI 产品经理不懂 SDD，你的 VibeCoding 项目就是在胡扯蛋》的核心三步闭环（先讲清楚 → 再让 AI 动手 → 照标准验收）与五大执行支柱。  
 > **配套 SDD 体系文档（单一事实来源家族）**：
@@ -157,6 +157,12 @@
   2. **五阶段可变阶语言发育与家庭词块（`nursery-engine.js`）**：升级 `buildCharacterModel`（支持 `training_weight` + 句首边界）与 `generateChildUtterance`（按阶段控制 `maxOrder 1..5`、`backoffP`、`temperature`、`reduplicateP`、`vocabularyRatio`、`overlapLimit` 与 4-gram 重合率双层防机械复读护栏），并实现 `extractNurseryChunks`（子串吸收提取家庭与偷学高频词块）与零成本 `synthesizeChildThought`（好奇/独立/依恋三倾向 + 阶段内心小想法）；婴儿期只会叠词重复刚听见的字音，幼儿期拼词，童年/青春/成年期逐步说出更长、更有独立想法的句子。
   3. **长大后自主思考说话层（`services/nursery-cognition.js` + `routes/nursery.js` `POST /reflect`）**：严格按阶段门控——婴儿/幼儿期永不调用 LLM（纯本地咿呀复读与拼词），童年/青春/成年期可结合偷学片段、脑海词块与当前情绪经既有租户 `generateReply` 组织独立想法与更长发言（离线或未配置时自动无缝回落本地模型），同时 `services/nursery.js` 与 `services/nursery-events.js` 保持零外部模型调用不变量。
   4. **家庭页「偷学小本本」与发育进度 UI（`Nursery.jsx` + `cozy-theme.css` + `App.jsx`）**：展示五阶段语言发育进度条、最新开口来源徽章与内心小想法、「偷学小本本」（自动偷听 `18px` 开关、`让她偷听刚聊的话`、`听她自己想想说句话`、脑海高频词云、偷学语料列表与可展开最近开口记录），全面适配 Day 与 Night Glass 双主题。
+
+### 模块 R · 「大象 + 金鱼」全功能可用性深度审查与全栈稳定性加固（`SPEC-EGM-FULL-AUDIT-HARDENING` · v2.13.72）
+- **可执行规范（覆盖全站 23 个功能视图、87 条前端 API 路径、393 条后端挂载端点与 15 个 Android 原生插件）**：
+  1. **核心对话、语音与实时感知闭环加固（`server.js` + `chat-attachments.js` + `companion-interaction.js` + `legacy-tool-markup.js` + `companion-stickers.js` + `App.jsx` + `LivePerceptionBar.jsx` + `CompanionStatus.jsx` + `ChatTextImpact.jsx`）**：修复聊天点歌/随机放歌兜底未定义变量崩溃；放宽短时感知附件至 `1..2` 张（彻底打通屏幕+镜头双开）；全局 4MB 长度限制仅作用于非 `multipart/form-data` 请求并放宽 `/web` 权限策略；伴侣互动接受任意合法 IANA 时区；`/api/v2/xinchao/state` 未配置时返回 `200 { configured: false, state: null }` 消除虚假红灯诊断；修复 `legacy-tool-markup.js` 解析遗留贴图与建议标签；修复 Android 麦克风权限参数名错配（`{ microphone: true }`）、唤醒麦与手动麦争抢及点按停止竞态、键盘弹起时镜头 `<video>` 断流与回调抖动泄漏 Capacitor 监听器、Android 截屏槽位竞态、弹字动画提前中断与天气胶囊切账号缓存泄漏。
+  2. **音乐、家庭育儿房与创意画室可靠性修复（`built-in-now-playing.js` + `MusicChatCard.jsx` + `MusicStudio.jsx` + `routes/v2/music-cookie.js` + `netease-qr-login.js` + `api.js` + `Nursery.jsx` + `nursery.js` + `nursery-cognition.js` + `routes/companion-creative.js` + `companion-creative-tool.js` + `creative-prompt-engineer.js` + `CompanionCreativeStudio.jsx`）**：删除移动端自动连播写只读 `audio.ended = false` 崩溃并修正 UTC+8 过期判定；打通四播放器互斥切换；音乐工作室直连支持扫码登录 Cookie 回退并修复封面 `https://` 与毫秒时长单位；流式聊天补传 `nursery_overhear_paused` 并统一作用域键，偷听持久化全部衰减字段且自主反思使用儿童专属系统提示与 provider fallback；创意工作室「复用聊天接口」放行 `openai-compatible`、聊天惊喜画作传入已完成作品按时揭晓、超 6000 字 V2 信封渐进裁剪保画幅画风。
+  3. **通道、创作者桥接、MCP、Chronos 与 3D 桌宠隔离修复（`routes/v2/creator-bridge.js` + `chronos-wake-engine.js` + `auth-context.js` + `ai-provider-center.js` + `XHub.jsx` + `McpDeviceCenter.jsx` + `QQCloudConnect.jsx` + `ChronosWakeCenter.jsx` + `chronos-client.js` + `AiProviderCenter.jsx` + `LocalAgentStudio.jsx` + `CottonDesktopPet.jsx` + `dengta-creator-bridge-mcp/server.js`）**：`creator-bridge` 全面改用 `requireRequestScope(req)` 根治跨租户共享与 MCP 派发失灵；`chronos` 补齐 `enabled: true` 防止 45s 清空 Android 本地闹钟并放行安装令牌心跳 `POST /api/v2/chronos/heartbeat`；XHub 一键启用自动授权只读 X 工具避免 `400 MCP_AUTO_TOOL_REQUIRED`；AI 接口中心自动探测兼容空名称；修复 MCP 失败残留绿灯、QQ 报错绿底、Chronos 离线绿标、本机桥接生产域名 CORS 及小棉花悬浮桌宠切伴侣状态串扰。
 
 ---
 

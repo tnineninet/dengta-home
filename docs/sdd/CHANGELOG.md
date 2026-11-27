@@ -4,6 +4,21 @@
 
 ---
 
+## `v2.13.72`（2026-11-27）— 「大象 + 金鱼」全功能可用性深度审查与 16 项 P0 + 18 项 P1 全栈稳定性加固
+
+- **全栈自动化体检与四路模块深查（`SPEC-EGM-FULL-AUDIT-HARDENING`）**：
+  - 核验全部 23 个功能视图、87 条前端静态 API 路径（匹配后端 393 条挂载端点）与 15 个 Android 原生 Capacitor 插件；修复 3 个因新增 `DBSKILL_ANALYZE_TOPIC_TOOL` 导致的后端贴图测试夹具与 1 处真实 `legacy-tool-markup.js` 遗留标签丢弃缺陷。
+- **核心聊天、语音与多模态感知加固（`server.js` / `chat-attachments.js` / `companion-interaction.js` / `App.jsx` / `LivePerceptionBar.jsx` / `CompanionStatus.jsx` / `ChatTextImpact.jsx`）**：
+  - 修复聊天点歌/随机放歌兜底未定义变量 `scope`/`neteaseTools` 崩溃；短时视觉附件支持 `1..2` 张彻底打通屏幕+镜头双开；4MB 请求体检查放行 `multipart/form-data` 并放宽 `/web` 权限策略；伴侣互动支持全球合法 IANA 时区；`/api/v2/xinchao/state` 未配置返回 `200` 消除灵动岛虚假红灯。
+  - 修复 Android 麦克风权限参数错配（`{ microphone: true }`）、唤醒麦与手动麦抢占及点按停止竞态、星星抽屉语音按钮硬禁用、打字时镜头 `<video>` 断流与回调抖动泄漏 Capacitor 监听器、Android 截屏槽位竞态、弹字 Canvas 粒子被 CSS 弹跳提前销毁及天气胶囊切账号缓存串扰。
+- **音乐、家庭育儿房与涂鸦画室修复（`built-in-now-playing.js` / `MusicChatCard.jsx` / `MusicStudio.jsx` / `music-cookie.js` / `netease-qr-login.js` / `api.js` / `Nursery.jsx` / `nursery.js` / `nursery-cognition.js` / `companion-creative*` / `CompanionCreativeStudio.jsx`）**：
+  - 删除灵动岛移动端自动连播对只读 `audio.ended = false` 赋值崩溃并修正 UTC+8 过期判定；打通四播放器全局互斥；音乐工作室直连支持扫码 Cookie 回退并修复封面 `https://` 与毫秒时长单位。
+  - 流式聊天补传 `nursery_overhear_paused` 并统一作用域 key，偷听保存完整状态且大龄反思启用儿童专属系统提示词与 provider fallback；创意画室「复用聊天接口」放行 `openai-compatible`、聊天惊喜画作传入完成态对象按时揭晓、V2 信封超 6000 字渐进裁剪保留画幅画风并修复自动展开空保存。
+- **通道、创作者桥接、MCP、Chronos 与 3D 桌宠隔离修复（`creator-bridge.js` / `chronos-wake-engine.js` / `auth-context.js` / `ai-provider-center.js` / `XHub.jsx` / `McpDeviceCenter.jsx` / `QQCloudConnect.jsx` / `ChronosWakeCenter.jsx` / `chronos-client.js` / `AiProviderCenter.jsx` / `LocalAgentStudio.jsx` / `CottonDesktopPet.jsx`）**：
+  - `creator-bridge` 改用 `requireRequestScope(req)` 修复跨租户共享与 MCP 派发瘫痪；`chronos` 补 `enabled: true` 防止 45s 清空 Android 本地闹钟并放行安装令牌调用 `/api/v2/chronos/heartbeat`；XHub 一键启用自动授权只读 X 工具；修复 AI 接口中心空名称探测 400、MCP 失败残留绿灯、QQ 错误绿底、Chronos 离线绿标、本机桥接生产域名 CORS、设置页 DLNA 分类归属与小棉花悬浮桌宠切伴侣状态串扰。
+
+---
+
 ## `v2.13.71`（2026-11-27）— 家庭育儿房聊天语料偷学 + 五阶段真实语言成长（吸收 `tsuru0805/llm-nursery`）+ `dengta-home` 远端历史拉平
 
 - **聊天语料随机偷学（`nursery-engine.js` + `nursery.js` + `routes/nursery.js` + `server.js`，零 DB 迁移）**：
