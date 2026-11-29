@@ -31,3 +31,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ## Pavel Dobryakov WebGL Fluid Simulation
 
 `frontend/src/status-fluid-engine.js` includes a retained MIT license notice and attribution to Pavel Dobryakov's WebGL Fluid Simulation. See the file header for the complete notice and upstream URL.
+
+## aoci-code (Conceptual Reference Only — Clean-Room Boundary)
+
+DengTa's compact memory capsule compiler and 4-tier token cost control design (`CompactMemoryCapsule` / `CMC`, backend `services/memory-fras-compiler.js`) took high-level conceptual inspiration from [`aoci-spec/aoci-code`](https://github.com/aoci-spec/aoci-code) (Copyright 2026 Liu JinShi, licensed under the **Functional Source License, Version 1.1, MIT Future License (`FSL-1.1-MIT`)** — a non-compete source-available license). DengTa **does NOT copy, vendor, port, or derive** any upstream code, AST parsers, CLI scripts, or prompts; all DengTa companion memory compression and conflict-guard code is 100% original clean-room JavaScript.
